@@ -8,17 +8,17 @@ function App() {
   const [systemPrompt, setSystemPrompt] = useState("You are a helpful assistant.");
   const [loading, setLoading] = useState(false);
   const sessionId = useRef(null);
-const bottomRef = useRef(null);
+  const bottomRef = useRef(null);
 
-useEffect(() => {
-  if (sessionId.current === null) {
-    sessionId.current = "session-" + Date.now();
-  }
-}, []);
+  useEffect(() => {
+    if (sessionId.current === null) {
+      sessionId.current = "session-" + Date.now();
+    }
+  }, []);
 
-useEffect(() => {
-  bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-}, [messages]);
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   const sendMessage = async () => {
     if (!input.trim()) return;
@@ -29,7 +29,7 @@ useEffect(() => {
     setLoading(true);
 
     try {
-      const res = await axios.post("http://localhost:5000/api/chat", {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/chat`, {
         sessionId: sessionId.current,
         message: input,
         systemPrompt,
